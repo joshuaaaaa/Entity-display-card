@@ -54,6 +54,8 @@ lovelace:
 
 ## 🚀 Quick Start
 
+> ⚠️ **Performance Warning**: If many entities are found (50+), it may slow down the system. Use `max_entities` to limit the number of displayed entities or add more specific filters.
+
 ### Basic example
 
 ```yaml
@@ -362,8 +364,21 @@ Pull requests are welcome! For major changes, please open an issue first.
 ## 🙏 Acknowledgments
 
 - Inspired by [mini-graph-card](https://github.com/kalkih/mini-graph-card) for graphs
+- Inspired by (https://github.com/thomasloven/lovelace-auto-entities)) 
 - Thanks to the Home Assistant community
 
 ---
 
-If you like this card, give it a ⭐ on GitHub!
+
+## Support
+
+If you like this card, please ⭐ star this repository!
+
+Found a bug or have a feature request? Please open an issue.
+
+
+
+## http://buymeacoffee.com/jakubhruby
+
+
+<img width="150" height="150" alt="qr-code" src="https://github.com/user-attachments/assets/2581bf36-7f7d-4745-b792-d1abaca6e57d" />
