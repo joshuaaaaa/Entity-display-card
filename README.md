@@ -3,42 +3,44 @@
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/custom-components/hacs)
 [![License](https://img.shields.io/github/license/joshuaaaaa/Entity-display-card)](https://github.com/joshuaaaaa/Entity-display-card/blob/main/LICENSE)
 
-Pokročilá custom karta pro Home Assistant s automatickými filtry, grafy a vizualizacemi entit.
+[Česká verze](README.cs.md) | **English**
+
+Advanced custom card for Home Assistant with automatic filters, graphs and entity visualizations.
 
 <img width="554" height="335" alt="image" src="https://github.com/user-attachments/assets/bad9f85e-217b-4b83-904a-b7c87298bcef" />
 
-## ✨ Funkce
+## ✨ Features
 
-- 🔍 **Automatické filtry** - Filtruj entity podle device_class, domain, area, floor
-- 📊 **Historické grafy** - Zobrazení historie s hladkými křivkami (inspirováno mini-graph-card)
-- 🎨 **5 layoutů** - List, Grid, Gauge, Compact, Detailed
-- 🌈 **Barevné rozsahy** - Automatické barvy a ikony podle hodnot
-- ⚠️ **Varování** - Upozornění na kritické hodnoty (nízká baterie, vysoké CO₂, atd.)
-- 🌐 **Vícejazyčnost** - Česky / English
-- 📱 **Responzivní** - Přizpůsobí se velikosti obrazovky
-- 🚫 **Vyloučení entit** - Možnost vyloučit konkrétní entity ze zobrazení
-- ⚙️ **Plně konfigurovatelné** - Editor s 5 záložkami pro snadnou konfiguraci
+- 🔍 **Automatic filters** - Filter entities by device_class, domain, area, floor
+- 📊 **Historical graphs** - Display history with smooth curves (inspired by mini-graph-card)
+- 🎨 **5 layouts** - List, Grid, Gauge, Compact, Detailed
+- 🌈 **Color ranges** - Automatic colors and icons based on values
+- ⚠️ **Warnings** - Alerts for critical values (low battery, high CO₂, etc.)
+- 🌐 **Multilingual** - Czech / English
+- 📱 **Responsive** - Adapts to screen size
+- 🚫 **Entity exclusion** - Option to exclude specific entities from display
+- ⚙️ **Fully configurable** - Editor with 5 tabs for easy configuration
 
-## 📦 Instalace
+## 📦 Installation
 
-### HACS (doporučeno)
+### HACS (recommended)
 
-1. Otevři HACS v Home Assistant
-2. Přejdi na "Frontend"
-3. Klikni na "..." vpravo nahoře
-4. Vyber "Custom repositories"
-5. Přidej URL: `https://github.com/joshuaaaaa/Entity-display-card`
-6. Kategorie: `Lovelace`
-7. Klikni "Add"
-8. Najdi "Entity Display Card" v seznamu a klikni "Download"
-9. Restartuj Home Assistant
-10. Vyčisti cache prohlížeče (Ctrl+F5)
+1. Open HACS in Home Assistant
+2. Go to "Frontend"
+3. Click "..." in the top right
+4. Select "Custom repositories"
+5. Add URL: `https://github.com/joshuaaaaa/Entity-display-card`
+6. Category: `Lovelace`
+7. Click "Add"
+8. Find "Entity Display Card" in the list and click "Download"
+9. Restart Home Assistant
+10. Clear browser cache (Ctrl+F5)
 
-### Manuální instalace
+### Manual installation
 
-1. Stáhni `entity-display-card.js` z [nejnovější release](https://github.com/joshuaaaaa/Entity-display-card/releases)
-2. Zkopíruj soubor do `config/www/entity-display-card.js`
-3. Přidej do `configuration.yaml`:
+1. Download `entity-display-card.js` from [latest release](https://github.com/joshuaaaaa/Entity-display-card/releases)
+2. Copy the file to `config/www/entity-display-card.js`
+3. Add to `configuration.yaml`:
 
 ```yaml
 lovelace:
@@ -47,27 +49,27 @@ lovelace:
       type: module
 ```
 
-4. Restartuj Home Assistant
-5. Vyčisti cache prohlížeče (Ctrl+F5)
+4. Restart Home Assistant
+5. Clear browser cache (Ctrl+F5)
 
-## 🚀 Rychlý start
+## 🚀 Quick Start
 
-### Základní příklad
+### Basic example
 
 ```yaml
 type: custom:entity-display-card
-title: "Teploty v domě"
+title: "Home Temperatures"
 layout: list
 filter:
   device_class:
     - temperature
 ```
 
-### S grafy
+### With graphs
 
 ```yaml
 type: custom:entity-display-card
-title: "Klima v domě"
+title: "Home Climate"
 layout: detailed
 show_graph: true
 graph_hours: 24
@@ -82,7 +84,7 @@ filter:
 
 ```yaml
 type: custom:entity-display-card
-title: "Senzory"
+title: "Sensors"
 layout: grid
 columns: 2
 group_by: type
@@ -93,35 +95,37 @@ filter:
     - battery
 ```
 
-## 📖 Konfigurace
+## 📖 Configuration
 
-### Základní parametry
+### Basic parameters
 
-| Parametr | Typ | Výchozí | Popis |
+| Parameter | Type | Default | Description |
 |----------|-----|---------|-------|
-| `type` | string | **povinné** | `custom:entity-display-card` |
-| `title` | string | - | Nadpis karty |
-| `layout` | string | `list` | Typ layoutu: `list`, `grid`, `gauge`, `compact`, `detailed` |
-| `columns` | number | `2` | Počet sloupců (pro grid a compact) |
-| `group_by` | string | `none` | Seskupit podle: `type`, `area`, `floor`, `none` |
-| `show_header` | boolean | `true` | Zobrazit nadpis |
-| `show_icon` | boolean | `true` | Zobrazit ikony |
-| `show_name` | boolean | `true` | Zobrazit jména entit |
-| `show_state` | boolean | `true` | Zobrazit stavy |
-| `show_unit` | boolean | `true` | Zobrazit jednotky |
-| `show_last_changed` | boolean | `false` | Zobrazit čas poslední změny |
-| `show_graph` | boolean | `false` | Zobrazit grafy (pouze detailed layout) |
+| `type` | string | **required** | `custom:entity-display-card` |
+| `title` | string | - | Card title |
+| `layout` | string | `list` | Layout type: `list`, `grid`, `gauge`, `compact`, `detailed` |
+| `columns` | number | `2` | Number of columns (for grid and compact) |
+| `group_by` | string | `none` | Group by: `type`, `area`, `floor`, `none` |
+| `show_header` | boolean | `true` | Show header |
+| `show_icon` | boolean | `true` | Show icons |
+| `show_name` | boolean | `true` | Show entity names |
+| `show_state` | boolean | `true` | Show states |
+| `show_unit` | boolean | `true` | Show units |
+| `show_last_changed` | boolean | `false` | Show last changed time |
+| `show_graph` | boolean | `false` | Show graphs (detailed layout only) |
 
-### Řazení
+### Sorting
 
-| Parametr | Typ | Výchozí | Popis |
+| Parameter | Type | Default | Description |
 |----------|-----|---------|-------|
-| `sort_by` | string | `name` | Řadit podle: `name`, `state`, `last_changed`, `area` |
-| `sort_reverse` | boolean | `false` | Obrátit pořadí |
-| `max_entities` | number | - | Maximální počet zobrazených entit |
-| `ignore_invalid` | boolean | `false` | Ignorovat neplatné stavy (unknown, unavailable, atd.) |
+| `sort_by` | string | `name` | Sort by: `name`, `state`, `last_changed`, `area` |
+| `sort_reverse` | boolean | `false` | Reverse order |
+| `max_entities` | number | `10` | Maximum number of displayed entities |
+| `ignore_invalid` | boolean | `false` | Ignore invalid states (unknown, unavailable, etc.) |
 
-### Filtry
+> ⚠️ **Performance Warning**: If many entities are found (50+), it may slow down the system. Use `max_entities` to limit the number of displayed entities or add more specific filters.
+
+### Filters
 
 ```yaml
 filter:
@@ -138,33 +142,33 @@ filter:
     - entity_id: sensor.temp_outside
 ```
 
-### Vyloučení entit
+### Entity exclusion
 
-Můžeš přímo vybrat entity, které se nemají zobrazovat:
+You can directly select entities that should not be displayed:
 
 ```yaml
 entities:
   - sensor.temp_bedroom
   - sensor.temp_kitchen
 exclude_entities:
-  - sensor.temp_outside  # Tuto entitu nechci zobrazovat
+  - sensor.temp_outside  # Don't want to display this entity
   - sensor.temp_garage
 ```
 
-### Konfigurace grafů
+### Graph configuration
 
-| Parametr | Typ | Výchozí | Popis |
+| Parameter | Type | Default | Description |
 |----------|-----|---------|-------|
-| `graph_type` | string | `line` | Typ grafu: `line`, `area`, `bar` |
-| `graph_hours` | number | `24` | Počet hodin historie |
-| `graph_height` | number | `100` | Výška grafu v pixelech |
-| `graph_line_color` | string | `var(--primary-color)` | Barva křivky (hex nebo CSS proměnná) |
-| `graph_fill` | boolean | `true` | Vyplnit plochu pod křivkou |
+| `graph_type` | string | `line` | Graph type: `line`, `area`, `bar` |
+| `graph_hours` | number | `24` | Number of history hours |
+| `graph_height` | number | `100` | Graph height in pixels |
+| `graph_line_color` | string | `var(--primary-color)` | Line color (hex or CSS variable) |
+| `graph_fill` | boolean | `true` | Fill area under curve |
 
-## 🎨 Layouty
+## 🎨 Layouts
 
 ### List
-Klasický seznam entit s ikonami a hodnotami.
+Classic list of entities with icons and values.
 
 ```yaml
 type: custom:entity-display-card
@@ -172,7 +176,7 @@ layout: list
 ```
 
 ### Grid
-Mřížka karet s ikonami a hodnotami.
+Grid of cards with icons and values.
 
 ```yaml
 type: custom:entity-display-card
@@ -181,7 +185,7 @@ columns: 2
 ```
 
 ### Gauge
-Vizualizace s progress bary.
+Visualization with progress bars.
 
 ```yaml
 type: custom:entity-display-card
@@ -189,7 +193,7 @@ layout: gauge
 ```
 
 ### Compact
-Kompaktní zobrazení pouze s ikonou a hodnotou.
+Compact display with icon and value only.
 
 ```yaml
 type: custom:entity-display-card
@@ -199,7 +203,7 @@ show_name: false
 ```
 
 ### Detailed
-Detailní zobrazení s grafy a metadata.
+Detailed display with graphs and metadata.
 
 ```yaml
 type: custom:entity-display-card
@@ -208,37 +212,37 @@ show_graph: true
 graph_hours: 24
 ```
 
-## 📊 Podporované typy senzorů
+## 📊 Supported Sensor Types
 
-Karta má přednastavené konfigurace pro tyto typy:
+The card has preset configurations for these types:
 
-| Typ | Device Class | Ikona | Barevné rozsahy |
+| Type | Device Class | Icon | Color Ranges |
 |-----|--------------|-------|-----------------|
-| 🌡️ Teplota | `temperature` | mdi:thermometer | 5 rozsahů (-∞ až 10°C: ❄️, 10-18°C: 🥶, 18-24°C: ✅, 24-28°C: 🌡️, 28+°C: 🔥) |
-| 💧 Vlhkost | `humidity` | mdi:water-percent | 5 rozsahů (0-30%: ⚠️, 30-40%: ↓, 40-60%: ✅, 60-70%: ↑, 70+%: ⚠️) |
-| 🔋 Baterie | `battery` | mdi:battery | 5 rozsahů (0-10%: 🚨, 10-20%: ⚠️, 20-50%: 📊, 50-80%: ✅, 80+%: 🔋) |
-| 📊 Tlak | `pressure` | mdi:gauge | 4 rozsahy |
-| 💡 Osvětlení | `illuminance` | mdi:brightness-5 | 5 rozsahů |
-| ⚡ Výkon | `power` | mdi:flash | 4 rozsahy |
-| 🔌 Energie | `energy` | mdi:lightning-bolt | 4 rozsahy |
-| 🌫️ CO₂ | `carbon_dioxide` | mdi:molecule-co2 | 5 rozsahů (0-600: ✅, 600-800: 📊, 800-1000: ⚠️, 1000-1500: 🚨, 1500+: ☠️) |
-| 🌬️ VOC | `volatile_organic_compounds` | mdi:air-filter | 5 rozsahů |
-| 🌫️ PM2.5 | `pm25` | mdi:dots-hexagon | 4 rozsahy |
-| 📶 Síla signálu | `signal_strength` | mdi:wifi | 4 rozsahy |
+| 🌡️ Temperature | `temperature` | mdi:thermometer | 5 ranges (-∞ to 10°C: ❄️, 10-18°C: 🥶, 18-24°C: ✅, 24-28°C: 🌡️, 28+°C: 🔥) |
+| 💧 Humidity | `humidity` | mdi:water-percent | 5 ranges (0-30%: ⚠️, 30-40%: ↓, 40-60%: ✅, 60-70%: ↑, 70+%: ⚠️) |
+| 🔋 Battery | `battery` | mdi:battery | 5 ranges (0-10%: 🚨, 10-20%: ⚠️, 20-50%: 📊, 50-80%: ✅, 80+%: 🔋) |
+| 📊 Pressure | `pressure` | mdi:gauge | 4 ranges |
+| 💡 Illuminance | `illuminance` | mdi:brightness-5 | 5 ranges |
+| ⚡ Power | `power` | mdi:flash | 4 ranges |
+| 🔌 Energy | `energy` | mdi:lightning-bolt | 4 ranges |
+| 🌫️ CO₂ | `carbon_dioxide` | mdi:molecule-co2 | 5 ranges (0-600: ✅, 600-800: 📊, 800-1000: ⚠️, 1000-1500: 🚨, 1500+: ☠️) |
+| 🌬️ VOC | `volatile_organic_compounds` | mdi:air-filter | 5 ranges |
+| 🌫️ PM2.5 | `pm25` | mdi:dots-hexagon | 4 ranges |
+| 📶 Signal Strength | `signal_strength` | mdi:wifi | 4 ranges |
 
-Každý typ má:
-- ✅ Přednastavenou ikonu
-- 🎨 Barevné rozsahy podle hodnoty
-- ⚠️ Automatická varování při kritických hodnotách
-- 📊 Podporu pro grafy (kde má smysl)
+Each type has:
+- ✅ Preset icon
+- 🎨 Color ranges by value
+- ⚠️ Automatic warnings at critical values
+- 📊 Graph support (where it makes sense)
 
-## 💡 Příklady použití
+## 💡 Usage Examples
 
-### Všechny teplotní senzory
+### All temperature sensors
 
 ```yaml
 type: custom:entity-display-card
-title: "Teploty v domě"
+title: "Home Temperatures"
 layout: grid
 columns: 2
 filter:
@@ -246,11 +250,11 @@ filter:
     - temperature
 ```
 
-### Klima v domě (teplota + vlhkost)
+### Home climate (temperature + humidity)
 
 ```yaml
 type: custom:entity-display-card
-title: "Klima v domě"
+title: "Home Climate"
 layout: detailed
 group_by: area
 show_graph: true
@@ -260,11 +264,11 @@ filter:
     - humidity
 ```
 
-### Slabé baterie
+### Low batteries
 
 ```yaml
 type: custom:entity-display-card
-title: "Baterie k výměně"
+title: "Batteries to Replace"
 layout: list
 sort_by: state
 filter:
@@ -272,11 +276,11 @@ filter:
     - battery
 ```
 
-### Gauge zobrazení všech senzorů
+### Gauge display of all sensors
 
 ```yaml
 type: custom:entity-display-card
-title: "Přehled senzorů"
+title: "Sensor Overview"
 layout: gauge
 group_by: type
 filter:
@@ -288,7 +292,7 @@ filter:
     - battery
 ```
 
-### Kompaktní přehled
+### Compact overview
 
 ```yaml
 type: custom:entity-display-card
@@ -303,11 +307,11 @@ filter:
     - battery
 ```
 
-### S vyloučením konkrétních entit
+### With specific entity exclusion
 
 ```yaml
 type: custom:entity-display-card
-title: "Teploty (bez venkovních)"
+title: "Temperatures (without outdoor)"
 layout: list
 filter:
   device_class:
@@ -317,9 +321,9 @@ exclude_entities:
   - sensor.temp_garage
 ```
 
-## 🛠️ Vývoj
+## 🛠️ Development
 
-### Požadavky
+### Requirements
 
 - Node.js 18+
 - npm
@@ -340,26 +344,26 @@ npm run watch
 ## 📝 Changelog
 
 ### v1.0.0
-- ✨ První vydání
-- 📊 Grafy s hladkými křivkami
-- 🎨 5 layoutů
-- 🌈 Barevné rozsahy pro 11 typů senzorů
-- 🌐 Česká a anglická lokalizace
-- 🚫 Možnost vyloučit konkrétní entity
+- ✨ First release
+- 📊 Graphs with smooth curves
+- 🎨 5 layouts
+- 🌈 Color ranges for 11 sensor types
+- 🌐 Czech and English localization
+- 🚫 Option to exclude specific entities
 
-## 🤝 Přispívání
+## 🤝 Contributing
 
-Pull requesty jsou vítány! Pro velké změny prosím nejdřív otevři issue.
+Pull requests are welcome! For major changes, please open an issue first.
 
-## 📄 Licence
+## 📄 License
 
 [MIT](LICENSE)
 
-## 🙏 Poděkování
+## 🙏 Acknowledgments
 
-- Inspirováno [mini-graph-card](https://github.com/kalkih/mini-graph-card) pro grafy
-- Děkuji komunitě Home Assistant
+- Inspired by [mini-graph-card](https://github.com/kalkih/mini-graph-card) for graphs
+- Thanks to the Home Assistant community
 
 ---
 
-Pokud se ti karta líbí, dej ⭐ na GitHubu!
+If you like this card, give it a ⭐ on GitHub!
