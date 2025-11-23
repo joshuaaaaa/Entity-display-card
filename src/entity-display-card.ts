@@ -46,6 +46,7 @@ class EntityDisplayCard extends LitElement {
       columns: 2,
       theme: 'default',
       entity_types: [],
+      max_entities: 10,
     };
   }
 
