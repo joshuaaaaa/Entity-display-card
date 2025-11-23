@@ -5,7 +5,7 @@
 
 Pokročilá custom karta pro Home Assistant s automatickými filtry, grafy a vizualizacemi entit.
 
-![Entity Display Card](https://via.placeholder.com/800x400.png?text=Entity+Display+Card+Screenshot)
+<img width="554" height="335" alt="image" src="https://github.com/user-attachments/assets/bad9f85e-217b-4b83-904a-b7c87298bcef" />
 
 ## ✨ Funkce
 
